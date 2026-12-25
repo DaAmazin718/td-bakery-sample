@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>T &amp; D Bakery | Italian Bakery on Avenue U, Brooklyn</title>
+<style>
+  :root {
+    --cream: #fbf4e8;
+    --cream-2: #f3e6d0;
+    --paper: #fffaf2;
+    --brown: #4a2c1d;
+    --brown-2: #6b4330;
+    --red: #9e2b25;
+    --red-dark: #7d1f1a;
+    --gold: #c9922e;
+    --green: #3f5d3a;
+    --line: #e3cfb0;
+    --muted: #7a5a45;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--brown); font-family: var(--sans); font-size: 17px; line-height: 1.55; }
+  img { max-width: 100%; }
+  a { color: var(--red); }
+  h1, h2, h3 { font-family: var(--serif); line-height: 1.15; margin: 0 0 .5em; }
+  h1 { font-size: 2.6rem; }
+  h2 { font-size: 2rem; }
+  h3 { font-size: 1.25rem; }
+  .wrap { width: min(1080px, 100% - 32px); margin: 0 auto; }
+  .sample-bar { background: var(--brown); color: var(--cream); text-align: center; font-size: .82rem; padding: 6px 12px; letter-spacing: .02em; }
+  .stripes { height: 8px; background: repeating-linear-gradient(90deg, var(--green) 0 34px, #fff 34px 68px, var(--red) 68px 102px); }
+
+  header.top { background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+  .brand { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; color: var(--brown); text-decoration: none; }
+  .brand span { color: var(--red); }
+  nav.main { display: none; gap: 22px; }
+  nav.main a { color: var(--brown); text-decoration: none; font-weight: 600; font-size: .95rem; }
+  .call-mini { display: inline-block; background: var(--red); color: #fff; text-decoration: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; font-size: .9rem; }
+
+  .hero { position: relative; overflow: hidden; background: radial-gradient(circle at 85% 20%, #f6dfb8 0, transparent 45%), var(--cream-2); }
+  .hero .wrap { display: grid; gap: 28px; padding: 44px 0 48px; }
+  .eyebrow { display: inline-block; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+  .hero p.lead { font-size: 1.15rem; margin: 0 0 24px; max-width: 34em; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 14px 22px; border-radius: 999px; font-weight: 700; text-decoration: none; font-size: 1.05rem; border: 2px solid var(--red); text-align: center; }
+  .btn.primary { background: var(--red); color: #fff; }
+  .btn.primary:hover { background: var(--red-dark); }
+  .btn.ghost { background: transparent; color: var(--red); }
+  .hero-card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 22px; box-shadow: 0 10px 30px rgba(74,44,29,.08); }
+  .hero-card .ph { height: 190px; border-radius: 12px; background:
+      radial-gradient(circle at 30% 40%, #f2c98a 0 22%, transparent 23%),
+      radial-gradient(circle at 68% 55%, #e7a86b 0 20%, transparent 21%),
+      radial-gradient(circle at 48% 75%, #d98b5f 0 16%, transparent 17%),
+      linear-gradient(135deg, #fbe9cc, #f1d3a6);
+    display: flex; align-items: flex-end; justify-content: center; padding: 10px; }
+  .ph-label { background: rgba(255,250,242,.9); color: var(--muted); font-size: .8rem; padding: 4px 10px; border-radius: 999px; }
+  .hero-card p { margin: 14px 0 0; font-family: var(--serif); font-style: italic; color: var(--brown-2); }
+
+  section { padding: 52px 0; }
+  section.alt { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-head { text-align: center; max-width: 640px; margin: 0 auto 30px; }
+  .section-head p { color: var(--brown-2); margin: 0; }
+
+  .about-grid { display: grid; gap: 24px; }
+  .about p { margin: 0 0 14px; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .fact { background: var(--cream-2); border-radius: 14px; padding: 16px; }
+  .fact b { display: block; font-family: var(--serif); font-size: 1.3rem; color: var(--red); }
+  .fact span { font-size: .9rem; color: var(--brown-2); }
+
+  .grid { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  .item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  section.alt .item { background: var(--cream); }
+  .item .thumb { height: 110px; background: linear-gradient(135deg, #f6e2c2, #e9c390); display: flex; align-items: center; justify-content: center; }
+  .item .thumb svg { width: 54px; height: 54px; stroke: var(--brown-2); fill: none; stroke-width: 1.6; opacity: .75; }
+  .item .body { padding: 14px 16px 16px; }
+  .item p { margin: 0; color: var(--brown-2); font-size: .95rem; }
+  .note { margin-top: 22px; text-align: center; font-size: .9rem; color: var(--muted); }
+
+  .order { background: var(--brown); color: var(--cream); }
+  .order .section-head p { color: #ecdcc4; }
+  .order h2 { color: #fff; }
+  .form-card { background: var(--paper); color: var(--brown); border-radius: 18px; padding: 22px 18px; max-width: 720px; margin: 0 auto; }
+  form { display: grid; gap: 16px; grid-template-columns: 1fr; }
+  label { display: block; font-weight: 700; font-size: .92rem; margin-bottom: 6px; }
+  input, select, textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--brown); }
+  input:focus, select:focus, textarea:focus { outline: 3px solid #f0c98a; border-color: var(--gold); }
+  textarea { min-height: 90px; resize: vertical; }
+  .full { grid-column: 1 / -1; }
+  .req { color: var(--red); }
+  .radios { display: flex; gap: 18px; flex-wrap: wrap; }
+  .radios label { font-weight: 500; display: flex; align-items: center; gap: 6px; margin: 0; }
+  .radios input { width: auto; }
+  button.submit { grid-column: 1 / -1; background: var(--red); color: #fff; border: 0; border-radius: 999px; padding: 15px 22px; font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer; }
+  button.submit:hover { background: var(--red-dark); }
+  .demo-note { grid-column: 1 / -1; font-size: .85rem; color: var(--muted); margin: 0; text-align: center; }
+  .thanks { display: none; text-align: center; padding: 26px 10px; }
+  .thanks.show { display: block; }
+  .thanks h3 { font-size: 1.6rem; color: var(--green); }
+  .thanks button { margin-top: 10px; background: none; border: 2px solid var(--red); color: var(--red); border-radius: 999px; padding: 10px 18px; font: inherit; font-weight: 700; cursor: pointer; }
+
+  .visit { display: grid; gap: 20px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card h3 { margin-bottom: 10px; }
+  table.hours { width: 100%; border-collapse: collapse; }
+  table.hours td { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  table.hours td:last-child { text-align: right; font-weight: 600; }
+  table.hours tr.today td { color: var(--red); }
+  .map { height: 170px; border-radius: 12px; margin-top: 14px; background:
+      linear-gradient(90deg, transparent 48%, #fff 48% 54%, transparent 54%),
+      linear-gradient(0deg, transparent 40%, #fff 40% 48%, transparent 48%),
+      repeating-linear-gradient(90deg, #efe1c9 0 28px, #f6ecdb 28px 30px),
+      #efe1c9;
+    display: flex; align-items: center; justify-content: center; }
+  .pin { background: var(--red); color: #fff; font-weight: 700; padding: 6px 12px; border-radius: 999px; font-size: .9rem; box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+
+  footer { background: var(--brown); color: #ecdcc4; padding: 30px 0; text-align: center; font-size: .95rem; }
+  footer a { color: #fff; }
+  footer .brand { color: #fff; display: inline-block; margin-bottom: 8px; }
+  footer .brand span { color: #f0b9a8; }
+  footer p { margin: 4px 0; }
+
+  .sticky-call { position: fixed; left: 12px; right: 12px; bottom: 12px; display: flex; gap: 10px; z-index: 20; }
+  .sticky-call a { flex: 1; text-align: center; padding: 13px 10px; border-radius: 999px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px rgba(74,44,29,.25); }
+  .sticky-call .a1 { background: var(--red); color: #fff; }
+  .sticky-call .a2 { background: var(--paper); color: var(--red); border: 2px solid var(--red); }
+  body { padding-bottom: 76px; }
+
+  @media (min-width: 720px) {
+    h1 { font-size: 3.6rem; }
+    nav.main { display: flex; }
+    .call-mini { display: none; }
+    .hero .wrap { grid-template-columns: 1.2fr .8fr; align-items: center; padding: 72px 0; }
+    .about-grid { grid-template-columns: 1.3fr .7fr; align-items: start; }
+    .grid { grid-template-columns: repeat(3, 1fr); }
+    form { grid-template-columns: 1fr 1fr; }
+    .form-card { padding: 30px; }
+    .visit { grid-template-columns: 1fr 1fr; }
+    .sticky-call { display: none; }
+    body { padding-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="sample-bar">Sample site made for T &amp; D Bakery. Not the bakery's official website.</div>
+<div class="stripes" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">T <span>&amp;</span> D Bakery</a>
+    <nav class="main" aria-label="Main">
+      <a href="#about">Our story</a>
+      <a href="#bake">What we bake</a>
+      <a href="#order">Order a cake</a>
+      <a href="#visit">Hours &amp; location</a>
+    </nav>
+    <a class="call-mini" href="tel:+17187692267">Call</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">Family owned Italian bakery since 1983</span>
+        <h1>T &amp; D Bakery</h1>
+        <p class="lead">Brick oven Italian bread, cannoli filled when you order, and cakes for birthdays, weddings and holidays. On Avenue U in Sheepshead Bay.</p>
+        <div class="btns">
+          <a class="btn primary" href="#order">Order a Cake</a>
+          <a class="btn ghost" href="tel:+17187692267">Call (718) 769-2267</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="ph"><span class="ph-label">[Photo of the bakery or a cake goes here]</span></div>
+        <p>"They don't fill your cannoli until after you order it." From a customer review.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about">
+        <span class="eyebrow">Our story</span>
+        <h2>A mom and pop bakery on Avenue U</h2>
+        <p>In March 1983, a young baker named Domenico DelPonte started T &amp; D Bakery with his wife Tina. He baked Italian goods and delivered them to mom and pop grocery stores around Brooklyn.</p>
+        <p>As the business grew, so did their four children. Today the children run the bakery and keep the old traditions going.</p>
+        <p>[Optional: add a line from the family in their own words.]</p>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>1983</b><span>Opened in March by Domenico and Tina</span></div>
+        <div class="fact"><b>Family</b><span>Owned and run by the family</span></div>
+        <div class="fact"><b>Brick oven</b><span>Italian bread baked fresh</span></div>
+        <div class="fact"><b>EBT</b><span>SNAP/EBT accepted</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bake" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">What we bake</span>
+        <h2>From the case and the oven</h2>
+        <p>A few of the things customers talk about most.</p>
+      </div>
+      <div class="grid">
+        <article class="item">
+          <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 30c6-14 26-14 32 0"/><path d="M6 30h36v4H6z"/><path d="M16 22v-4M24 20v-5M32 22v-4"/></svg></div>
+          <div class="body"><h3>Brick oven Italian bread</h3><p>Soft and fresh, baked for the neighborhood every day.</p></div>
+        </article>
+        <article class="item">
+          <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="17" width="32" height="14" rx="7" transform="rotate(-20 24 24)"/><path d="M14 20l3 3M30 25l3 3"/></svg></div>
+          <div class="body"><h3>Cannoli</h3><p>Filled to order, so the shell stays crisp.</p></div>
+        </article>
+        <article class="item">
+          <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14"/><circle cx="19" cy="20" r="1.5"/><circle cx="28" cy="22" r="1.5"/><circle cx="23" cy="29" r="1.5"/></svg></div>
+          <div class="body"><h3>Italian cookies</h3><p>A big mix of Italian cookies, plus biscotti.</p></div>
+        </article>
+        <article class="item">
+          <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34V20l14-8 14 8v14z"/><path d="M10 26h28"/><path d="M24 12V8"/></svg></div>
+          <div class="body"><h3>Cakes for every occasion</h3><p>Custom cakes and specialty cakes for birthdays, weddings and holidays.</p></div>
+        </article>
+        <article class="item">
+          <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 28c0-8 7-14 15-14s15 6 15 14"/><path d="M7 28h34v5H7z"/></svg></div>
+          <div class="body"><h3>Pastries and danishes</h3><p>Cheese danish, turnovers and more. Sugar-free danishes too.</p></div>
+        </article>
+        <article class="item">
+          <div class="thumb"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h32l-4 12H12z"/><path d="M14 24c0-6 4-10 10-10s10 4 10 10"/></svg></div>
+          <div class="body"><h3>Pies, cheesecake and pound cake</h3><p>Including strawberry cheesecake and apple pound cake.</p></div>
+        </article>
+      </div>
+      <p class="note">Menu items and prices to confirm with the owner. [Full menu and prices go here.]</p>
+    </div>
+  </section>
+
+  <section id="order" class="order">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow" style="color:#f0c98a">Custom cakes</span>
+        <h2>Order a cake</h2>
+        <p>Tell us what you need and we'll call you back to confirm the details. You can also call <a href="tel:+17187692267" style="color:#fff">(718) 769-2267</a>.</p>
+      </div>
+      <div class="form-card">
+        <form id="cakeForm" novalidate>
+          <div>
+            <label for="name">Your name <span class="req">*</span></label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="phone">Phone number <span class="req">*</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+          </div>
+          <div>
+            <label for="date">Date needed <span class="req">*</span></label>
+            <input id="date" name="date" type="date" required>
+          </div>
+          <div>
+            <label for="time">Pickup time</label>
+            <input id="time" name="time" type="time">
+          </div>
+          <div>
+            <label for="size">Size</label>
+            <select id="size" name="size">
+              <option value="">Choose a size</option>
+              <option>[Small size]</option>
+              <option>[Medium size]</option>
+              <option>[Large size]</option>
+              <option>[Sheet cake]</option>
+              <option>Not sure, please call me</option>
+            </select>
+          </div>
+          <div>
+            <label for="flavor">Flavor</label>
+            <select id="flavor" name="flavor">
+              <option value="">Choose a flavor</option>
+              <option>[Flavor 1]</option>
+              <option>[Flavor 2]</option>
+              <option>[Flavor 3]</option>
+              <option>Not sure, please call me</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="message">Message on the cake</label>
+            <input id="message" name="message" type="text" placeholder="Happy Birthday, Maria!">
+          </div>
+          <div class="full">
+            <label for="details">Anything else? (occasion, colors, design ideas)</label>
+            <textarea id="details" name="details"></textarea>
+          </div>
+          <div class="full">
+            <span style="display:block;font-weight:700;font-size:.92rem;margin-bottom:6px">Pickup</span>
+            <div class="radios">
+              <label><input type="radio" name="pickup" value="pickup" checked> I'll pick it up at the bakery</label>
+              <label><input type="radio" name="pickup" value="question"> [Delivery option to confirm]</label>
+            </div>
+          </div>
+          <button class="submit" type="submit">Send cake request</button>
+          <p class="demo-note">Demo form. Nothing is sent anywhere. Sizes, flavors and prices to confirm with the owner.</p>
+        </form>
+        <div class="thanks" id="thanks" role="status" aria-live="polite">
+          <h3>Thanks, we'll call to confirm</h3>
+          <p id="thanksDetail">We got your cake request.</p>
+          <button type="button" id="again">Send another request</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" class="alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Come see us</span>
+        <h2>Hours &amp; location</h2>
+      </div>
+      <div class="visit">
+        <div class="card">
+          <h3>Hours</h3>
+          <table class="hours">
+            <tr data-day="1"><td>Monday</td><td>7:00 AM to 7:00 PM</td></tr>
+            <tr data-day="2"><td>Tuesday</td><td>7:00 AM to 7:00 PM</td></tr>
+            <tr data-day="3"><td>Wednesday</td><td>7:00 AM to 7:00 PM</td></tr>
+            <tr data-day="4"><td>Thursday</td><td>7:00 AM to 7:00 PM</td></tr>
+            <tr data-day="5"><td>Friday</td><td>7:00 AM to 7:00 PM</td></tr>
+            <tr data-day="6"><td>Saturday</td><td>7:00 AM to 7:00 PM</td></tr>
+            <tr data-day="0"><td>Sunday</td><td>7:00 AM to 6:00 PM</td></tr>
+          </table>
+          <p class="note" style="text-align:left">Hours to confirm with the owner, especially around holidays.</p>
+        </div>
+        <div class="card">
+          <h3>Find us</h3>
+          <p style="margin:0 0 6px"><b>T &amp; D Bakery</b><br>2307 Avenue U<br>Brooklyn, NY 11229<br>Between E 23rd St and E 24th St</p>
+          <p style="margin:0"><a href="tel:+17187692267">(718) 769-2267</a></p>
+          <div class="map" aria-hidden="true"><span class="pin">2307 Avenue U</span></div>
+          <p style="margin:14px 0 0"><a class="btn ghost" style="padding:10px 18px;font-size:.95rem" href="https://www.google.com/maps/search/?api=1&amp;query=T+%26+D+Bakery%2C+2307+Avenue+U%2C+Brooklyn%2C+NY+11229" target="_blank" rel="noopener">Open in Google Maps</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#top">T <span>&amp;</span> D Bakery</a>
+  <p>2307 Avenue U, Brooklyn, NY 11229 &middot; <a href="tel:+17187692267">(718) 769-2267</a></p>
+  <p><a href="https://www.facebook.com/TDbakeryinc/" target="_blank" rel="noopener">Find us on Facebook</a></p>
+  <p style="font-size:.8rem;margin-top:12px">Sample site. Not the bakery's official website.</p>
+  <p style="font-size:.75rem;margin-top:6px;opacity:.8">Sample design by Kendell Johnson. Not the official T &amp; D Bakery site.</p>
+</footer>
+
+<div class="sticky-call">
+  <a class="a1" href="#order">Order a Cake</a>
+  <a class="a2" href="tel:+17187692267">Call</a>
+</div>
+
+<script>
+  (function () {
+    var form = document.getElementById('cakeForm');
+    var thanks = document.getElementById('thanks');
+    var detail = document.getElementById('thanksDetail');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('name');
+      var phone = document.getElementById('phone');
+      var date = document.getElementById('date');
+      var missing = [name, phone, date].filter(function (f) { return !f.value.trim(); });
+      if (missing.length) { missing[0].focus(); missing[0].style.borderColor = '#9e2b25'; return; }
+      var first = name.value.trim().split(/\s+/)[0];
+      detail.textContent = 'Thanks, ' + first + '. We got your cake request and we\'ll call to confirm.';
+      form.style.display = 'none';
+      thanks.classList.add('show');
+      thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    document.getElementById('again').addEventListener('click', function () {
+      form.reset();
+      thanks.classList.remove('show');
+      form.style.display = '';
+    });
+    var today = new Date().getDay();
+    var row = document.querySelector('table.hours tr[data-day="' + today + '"]');
+    if (row) { row.classList.add('today'); }
+  })();
+</script>
+</body>
+</html>
